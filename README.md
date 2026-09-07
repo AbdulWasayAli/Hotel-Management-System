@@ -183,7 +183,6 @@ The system implements strict Role-Based Access Control on both the API server (v
 
 ```
 Hotel-Management-System/
-├── Hotel_Management_System_Documentation.pdf   # Complete system architecture PDF manual
 ├── README.md                                   # Comprehensive project documentation (this file)
 │
 ├── backend/                                    # Express.js REST API server & database layer
@@ -901,13 +900,6 @@ npm run lint
 - **Glassmorphism & Modals**: Frosted translucent backdrops, animated dropdowns, and intuitive dialogs.
 - **Micro-Interactions**: Smooth hover effects, badge animations, preloader transitions, and real-time counter animations (`CountUp.jsx`).
 - **Responsive Layout**: Designed for high accessibility across Desktop monitors, Laptops, Tablets, and Mobile screens.
-
----
-
-## 📄 Documentation PDF
-
-A full architectural documentation manual is included directly in the root directory:
-- 📖 [Hotel_Management_System_Documentation.pdf](file:///d:/Hotel-Management-System/Hotel_Management_System_Documentation.pdf)
 
 ---
 
