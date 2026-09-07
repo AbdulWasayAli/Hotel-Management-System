@@ -1,0 +1,199 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "DM Serif Display", ui-serif, Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+
+  /* Core neutrals — deep, warm, not pure black/white */
+  --color-ink: #14120f;
+  --color-onyx: #0c0b09;
+  --color-charcoal: #1a1815;
+  --color-charcoal-light: #262320;
+
+  /* Muted, expensive gold — high saturation reads cheap */
+  --color-gold: #b8974f;
+  --color-gold-light: #d6bd85;
+  --color-gold-dark: #8f7238;
+
+  /* Warm ivory paper tones */
+  --color-cream: #faf8f4;
+  --color-cream-dark: #efeae0;
+  --color-sand: #e6dfd2;
+
+  /* Card/table surface — kept distinct from the page's cream so cards read as a
+     crisp white against the warm ivory page background. */
+  --color-surface: #ffffff;
+
+  --color-stone: #5f594f;
+  --color-stone-light: #948c7f;
+
+  --color-line: rgba(20, 18, 15, 0.09);
+  --color-line-dark: rgba(250, 248, 244, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base styles live in @layer base so Tailwind utilities (tracking-*, font-*, …)
+   can still override them — unlayered CSS would otherwise always win. */
+@layer base {
+  body {
+    font-family: var(--font-body);
+    font-weight: 300;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-onyx);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-gold);
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1340px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .container-x {
+    padding-inline: 3rem;
+  }
+}
+
+/* Eyebrow label with a hairline gold rule */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-gold-dark);
+}
+.eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.eyebrow-center::before {
+  display: none;
+}
+.eyebrow-light {
+  color: var(--color-gold-light);
+}
+
+/* Slow ken-burns drift for hero imagery */
+@keyframes kenburns {
+  from { transform: scale(1.04); }
+  to   { transform: scale(1.16); }
+}
+.animate-kenburns {
+  animation: kenburns 22s ease-out infinite alternate;
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Gold underline that draws in on hover */
+.link-underline {
+  position: relative;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0;
+  height: 1px;
+  background: var(--color-gold);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-underline:hover::after {
+  width: 100%;
+}
+
+.hairline {
+  border-color: var(--color-line);
+}
+.hairline-dark {
+  border-color: var(--color-line-dark);
+}
+
+/* ══ PRELOADER ══ */
+
+/* Light sweeps left→right across the wordmark, letters brightening as it passes */
+@keyframes shimmerSweep {
+  0%   { background-position: -160% 0; }
+  100% { background-position: 160% 0; }
+}
+.shimmer-text {
+  background-image: linear-gradient(
+    100deg,
+    rgba(250, 248, 244, 0.22) 0%,
+    rgba(250, 248, 244, 0.22) 38%,
+    rgba(250, 248, 244, 0.98) 50%,
+    rgba(250, 248, 244, 0.22) 62%,
+    rgba(250, 248, 244, 0.22) 100%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSweep 2.1s linear infinite;
+}
+
+@keyframes crestIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.94); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.crest-in {
+  animation: crestIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hairline that draws outward from the centre under the wordmark */
+@keyframes ruleGrow {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+.rule-grow {
+  transform-origin: center;
+  animation: ruleGrow 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
