@@ -8,6 +8,7 @@ import Card, { Th, Td, Tr, TableWrap } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 // Fixed Price List for Additional Services
 const SERVICE_PRICES = {
@@ -110,9 +111,9 @@ export default function GuestServices() {
         const headers = { Authorization: `Bearer ${localStorage.getItem("token")}` };
 
         const [servRes, resRes, settingsRes] = await Promise.all([
-          axios.get("http://localhost:5000/api/guest-services", { headers }).catch(() => null),
-          axios.get("http://localhost:5000/api/reservations", { headers }).catch(() => null),
-          axios.get("http://localhost:5000/api/settings", { headers }).catch(() => null),
+          axios.get(`${API_BASE_URL}/api/guest-services`, { headers }).catch(() => null),
+          axios.get(`${API_BASE_URL}/api/reservations`, { headers }).catch(() => null),
+          axios.get(`${API_BASE_URL}/api/settings`, { headers }).catch(() => null),
         ]);
 
         if ((servRes && servRes.status === 401) || (resRes && resRes.status === 401)) {
@@ -180,7 +181,7 @@ export default function GuestServices() {
   useEffect(() => {
     const fetchMaintenance = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/maintenance", {
+        const res = await axios.get(`${API_BASE_URL}/api/maintenance`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
         const data = res.data;
@@ -202,7 +203,7 @@ export default function GuestServices() {
     try {
       setMaintenanceSubmitting(true);
       setError(null);
-      const res = await axios.post("http://localhost:5000/api/maintenance", {
+      const res = await axios.post(`${API_BASE_URL}/api/maintenance`, {
         roomNumber: maintenanceForm.roomNumber.trim(),
         issueType: maintenanceForm.issueType,
         description: maintenanceForm.description.trim(),
@@ -253,7 +254,7 @@ export default function GuestServices() {
         price: calculatedPrice,
       };
 
-      const res = await axios.post("http://localhost:5000/api/guest-services/service", payload, {
+      const res = await axios.post(`${API_BASE_URL}/api/guest-services/service`, payload, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -295,7 +296,7 @@ export default function GuestServices() {
       setError(null);
       setSuccessMsg(null);
 
-      const res = await axios.post("http://localhost:5000/api/guest-services/feedback", { rating, review }, {
+      const res = await axios.post(`${API_BASE_URL}/api/guest-services/feedback`, { rating, review }, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 

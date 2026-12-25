@@ -21,6 +21,7 @@ import Card, {
 
 import Button from "../../components/common/Button";
 import PasswordInput from "../../components/common/PasswordInput";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   user: "",
@@ -152,7 +153,7 @@ export default function GuestManagement() {
         return;
       }
 
-      const response = await axios.get("http://localhost:5000/api/guests", {
+      const response = await axios.get(`${API_BASE_URL}/api/guests`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -184,7 +185,7 @@ export default function GuestManagement() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:5000/api/guests/available-users",
+        `${API_BASE_URL}/api/guests/available-users`,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -404,7 +405,7 @@ export default function GuestManagement() {
         }
 
         const response = await axios.put(
-          "http://localhost:5000/api/guests/" + id,
+          `${API_BASE_URL}/api/guests/` + id,
           payload,
           {
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
@@ -431,7 +432,7 @@ export default function GuestManagement() {
         };
 
         const response = await axios.post(
-          "http://localhost:5000/api/guests",
+          `${API_BASE_URL}/api/guests`,
           createPayload,
           {
             headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
@@ -489,7 +490,7 @@ export default function GuestManagement() {
       setDeletingId(id);
 
       await axios.delete(
-        "http://localhost:5000/api/guests/" + id,
+        `${API_BASE_URL}/api/guests/` + id,
         {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         }

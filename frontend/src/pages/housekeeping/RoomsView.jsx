@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import PageHeader from "../../components/dashboard/PageHeader";
 import RoomStatusGrid from "../../components/dashboard/RoomStatusGrid";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function RoomsView() {
   const [rooms, setRooms] = useState([]);
@@ -16,7 +17,7 @@ export default function RoomsView() {
       setLoading(true);
       setError(null);
 
-      const res = await axios.get("http://localhost:5000/api/rooms", {
+      const res = await axios.get(`${API_BASE_URL}/api/rooms`, {
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${localStorage.getItem("token")}`,

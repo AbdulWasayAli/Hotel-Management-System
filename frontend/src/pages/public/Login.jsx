@@ -5,6 +5,7 @@ import { HiOutlineMail, HiOutlineLockClosed } from "react-icons/hi";
 import Button from "../../components/common/Button";
 import AuthField from "../../components/common/AuthField";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -83,7 +84,7 @@ export default function Login() {
     }
 
     try {
-      const res = await axios.post("http://localhost:5000/api/auth/login", {
+      const res = await axios.post(`${API_BASE_URL}/api/auth/login`, {
         email,
         password,
       });

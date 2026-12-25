@@ -17,6 +17,7 @@ import Card, {
 } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function HousekeepingDashboard() {
   const toast = useToast();
@@ -32,7 +33,7 @@ export default function HousekeepingDashboard() {
     try {
       setLoading(true);
 
-      const res = await axios.get("http://localhost:5000/api/housekeeping", {
+      const res = await axios.get(`${API_BASE_URL}/api/housekeeping`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -117,7 +118,7 @@ export default function HousekeepingDashboard() {
   const handleStatusChange = async (id, status) => {
     try {
       const res = await axios.put(
-        "http://localhost:5000/api/housekeeping/" + id,
+        `${API_BASE_URL}/api/housekeeping/` + id,
         { status },
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
       );

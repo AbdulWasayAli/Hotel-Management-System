@@ -17,6 +17,7 @@ import Card, {
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   room: "",
@@ -79,7 +80,7 @@ export default function HousekeepingOverview() {
 
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/housekeeping",
+        `${API_BASE_URL}/api/housekeeping`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -107,7 +108,7 @@ export default function HousekeepingOverview() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/rooms",
+        `${API_BASE_URL}/api/rooms`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -140,7 +141,7 @@ export default function HousekeepingOverview() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/staff",
+        `${API_BASE_URL}/api/staff`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -266,7 +267,7 @@ export default function HousekeepingOverview() {
       const token = localStorage.getItem("token");
       const response =
         await axios.post(
-          "http://localhost:5000/api/housekeeping",
+          `${API_BASE_URL}/api/housekeeping`,
           payload,
           { headers: { Authorization: `Bearer ${token}` } }
         );

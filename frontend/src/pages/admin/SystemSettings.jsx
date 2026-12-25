@@ -6,6 +6,7 @@ import Card from "../../components/dashboard/Card";
 import FormField from "../../components/dashboard/FormField";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function SystemSettings() {
   const toast = useToast();
@@ -31,7 +32,7 @@ export default function SystemSettings() {
 
       const token = localStorage.getItem("token");
 
-      const response = await axios.get("http://localhost:5000/api/settings", {
+      const response = await axios.get(`${API_BASE_URL}/api/settings`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -130,7 +131,7 @@ export default function SystemSettings() {
       const token = localStorage.getItem("token");
 
       const response = await axios.put(
-        "http://localhost:5000/api/settings",
+        `${API_BASE_URL}/api/settings`,
         payload,
         {
           headers: { Authorization: `Bearer ${token}` },

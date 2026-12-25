@@ -6,6 +6,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Card, { Th, Td, Tr, TableWrap, RowAction } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function MyBills() {
   const toast = useToast();
@@ -28,7 +29,7 @@ export default function MyBills() {
         setLoading(true);
         setError(null);
 
-        const res = await axios.get("http://localhost:5000/api/billing", {
+        const res = await axios.get(`${API_BASE_URL}/api/billing`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
 
@@ -138,7 +139,7 @@ export default function MyBills() {
     try {
       setSending(true);
       const res = await axios.post(
-        `http://localhost:5000/api/billing/${sendModal.billingId}/send-invoice`,
+        `${API_BASE_URL}/api/billing/${sendModal.billingId}/send-invoice`,
         { email: sendModal.email },
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
       );

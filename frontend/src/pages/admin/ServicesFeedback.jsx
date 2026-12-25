@@ -10,6 +10,7 @@ import Card, {
 } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function ServicesFeedback() {
   const toast = useToast();
@@ -30,7 +31,7 @@ export default function ServicesFeedback() {
       const token = localStorage.getItem("token");
 
       const res = await axios.get(
-        "http://localhost:5000/api/guest-services/?type=service",
+        `${API_BASE_URL}/api/guest-services/?type=service`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -54,7 +55,7 @@ export default function ServicesFeedback() {
       const token = localStorage.getItem("token");
 
       const res = await axios.get(
-        "http://localhost:5000/api/guest-services/?type=feedback",
+        `${API_BASE_URL}/api/guest-services/?type=feedback`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -114,7 +115,7 @@ export default function ServicesFeedback() {
       const token = localStorage.getItem("token");
 
       const res = await axios.put(
-        `http://localhost:5000/api/guest-services/${serviceId}/status`,
+        `${API_BASE_URL}/api/guest-services/${serviceId}/status`,
         { serviceStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );

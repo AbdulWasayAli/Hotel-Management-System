@@ -8,6 +8,7 @@ import { MdOutlineRoomService, MdOutlineLocalParking, MdPool, MdRestaurant } fro
 import { TbWifi, TbToolsKitchen2 } from "react-icons/tb";
 import { IoKeyOutline } from "react-icons/io5";
 import { FaStar, FaQuoteLeft } from "react-icons/fa";
+import { API_BASE_URL } from "../../config/api.js";
 
 const FALLBACK_IMAGES = {
   Single: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&h=900&q=80",
@@ -59,7 +60,7 @@ export default function Home() {
   }, [navigate]);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/rooms/public")
+    axios.get(`${API_BASE_URL}/api/rooms/public`)
       .then((res) => {
         const available = (res.data.rooms || []).filter(r => r.status === "Available");
         setRooms(available.slice(0, 3).map(mapRoom));
@@ -68,7 +69,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/feedback/public")
+    axios.get(`${API_BASE_URL}/api/feedback/public`)
       .then((res) => setTestimonials(res.data.slice(0, 3)))
       .catch(() => {});
   }, []);

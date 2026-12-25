@@ -8,6 +8,7 @@ import PageHero from "../../components/public/PageHero";
 import RoomCard from "../../components/public/RoomCard";
 import Button from "../../components/common/Button";
 import { img } from "../../data/images";
+import { API_BASE_URL } from "../../config/api.js";
 
 const FALLBACK_IMAGES = {
   Single: "https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&h=900&q=80",
@@ -42,8 +43,8 @@ export default function RoomDetail() {
   useEffect(() => {
     setLoading(true);
     Promise.all([
-      axios.get(`http://localhost:5000/api/rooms/public/${id}`),
-      axios.get("http://localhost:5000/api/rooms/public"),
+      axios.get(`${API_BASE_URL}/api/rooms/public/${id}`),
+      axios.get(`${API_BASE_URL}/api/rooms/public`),
     ])
       .then(([detailRes, listRes]) => {
         const mapped = mapRoom(detailRes.data.room);

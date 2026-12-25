@@ -4,6 +4,7 @@ import { FaStar, FaQuoteLeft } from "react-icons/fa";
 import { HiCheckCircle } from "react-icons/hi";
 import PageHero from "../../components/public/PageHero";
 import { img } from "../../data/images";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function Feedback() {
   const [feedbacks, setFeedbacks] = useState([]);
@@ -12,7 +13,7 @@ export default function Feedback() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/api/feedback/public")
+    axios.get(`${API_BASE_URL}/api/feedback/public`)
       .then((res) => setFeedbacks(res.data))
       .catch(() => {});
   }, []);
@@ -21,10 +22,10 @@ export default function Feedback() {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post("http://localhost:5000/api/feedback", form);
+      await axios.post(`${API_BASE_URL}/api/feedback`, form);
       setSubmitted(true);
       setForm({ name: "", role: "Guest", text: "", rating: 5 });
-      const res = await axios.get("http://localhost:5000/api/feedback/public");
+      const res = await axios.get(`${API_BASE_URL}/api/feedback/public`);
       setFeedbacks(res.data);
     } catch (error) {
       alert(error.response?.data?.message || "Failed to submit feedback");

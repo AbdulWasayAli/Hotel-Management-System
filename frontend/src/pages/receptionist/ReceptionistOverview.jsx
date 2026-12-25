@@ -6,6 +6,7 @@ import StatCard from "../../components/dashboard/StatCard";
 import Card, { Th, Td, Tr, TableWrap } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function ReceptionistOverview() {
   const [reservations, setReservations] = useState([]);
@@ -25,7 +26,7 @@ export default function ReceptionistOverview() {
         return;
       }
 
-      const res = await axios.get("http://localhost:5000/api/reservations", {
+      const res = await axios.get(`${API_BASE_URL}/api/reservations`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 

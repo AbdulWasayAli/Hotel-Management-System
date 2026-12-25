@@ -18,6 +18,7 @@ import Card, {
 } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function Billing() {
   const [billings, setBillings] = useState([]);
@@ -42,7 +43,7 @@ export default function Billing() {
         return;
       }
 
-      const res = await axios.get("http://localhost:5000/api/billing", {
+      const res = await axios.get(`${API_BASE_URL}/api/billing`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -98,7 +99,7 @@ export default function Billing() {
   // =====================================================
   const handleView = async (billingId) => {
     try {
-      const res = await axios.get("http://localhost:5000/api/billing/" + billingId, {
+      const res = await axios.get(`${API_BASE_URL}/api/billing/` + billingId, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -154,7 +155,7 @@ export default function Billing() {
   // =====================================================
   const handleMarkAsPaid = async (billingId) => {
     try {
-      await axios.put("http://localhost:5000/api/billing/" + billingId + "/payment", {
+      await axios.put(`${API_BASE_URL}/api/billing/` + billingId + "/payment", {
         paymentStatus: "Paid",
       }, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
@@ -182,7 +183,7 @@ export default function Billing() {
   // =====================================================
   const handlePrint = async (billingId) => {
     try {
-      const res = await axios.get("http://localhost:5000/api/billing/" + billingId, {
+      const res = await axios.get(`${API_BASE_URL}/api/billing/` + billingId, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -520,7 +521,7 @@ export default function Billing() {
     }
     try {
       setSending(true);
-      await axios.post("http://localhost:5000/api/billing/" + sendModal.billingId + "/send-invoice", {
+      await axios.post(`${API_BASE_URL}/api/billing/` + sendModal.billingId + "/send-invoice", {
         email: sendModal.email,
       }, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },

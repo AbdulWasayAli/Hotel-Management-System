@@ -6,6 +6,7 @@ import Card from "../../components/dashboard/Card";
 import FormField from "../../components/dashboard/FormField";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function MyProfile() {
   const toast = useToast();
@@ -100,7 +101,7 @@ export default function MyProfile() {
         preferences: user.preferences,
       };
 
-      const res = await axios.put(`http://localhost:5000/api/guests/${userId}`, payload, {
+      const res = await axios.put(`${API_BASE_URL}/api/guests/${userId}`, payload, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 

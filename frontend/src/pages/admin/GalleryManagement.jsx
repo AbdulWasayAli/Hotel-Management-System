@@ -5,6 +5,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Card from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 const CATEGORIES = ["Room", "Lobby", "Pool", "Dining", "Exterior", "Other"];
 
@@ -25,7 +26,7 @@ export default function GalleryManagement() {
     try {
       setLoading(true);
       const token = localStorage.getItem("token");
-      const res = await axios.get("http://localhost:5000/api/gallery/admin", {
+      const res = await axios.get(`${API_BASE_URL}/api/gallery/admin`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setImages(res.data.images || []);
@@ -63,14 +64,14 @@ export default function GalleryManagement() {
       uploadFormData.append("image", selectedFile);
 
       const token = localStorage.getItem("token");
-      const uploadRes = await axios.post("http://localhost:5000/api/upload", uploadFormData, {
+      const uploadRes = await axios.post(`${API_BASE_URL}/api/upload`, uploadFormData, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
       const imageUrl = uploadRes.data.imageUrl || uploadRes.data.url;
 
       // Save to gallery
-      const res = await axios.post("http://localhost:5000/api/gallery/admin", {
+      const res = await axios.post(`${API_BASE_URL}/api/gallery/admin`, {
         category: formData.category,
         imageUrl,
       }, {
@@ -95,7 +96,7 @@ export default function GalleryManagement() {
     if (!confirmed) return;
     try {
       const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5000/api/gallery/admin/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/gallery/admin/${id}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setImages(prev => prev.filter(img => img._id !== id));
@@ -107,7 +108,7 @@ export default function GalleryManagement() {
   const handleToggleActive = async (id, currentStatus) => {
     try {
       const token = localStorage.getItem("token");
-      await axios.put(`http://localhost:5000/api/gallery/admin/${id}`, { isActive: !currentStatus }, {
+      await axios.put(`${API_BASE_URL}/api/gallery/admin/${id}`, { isActive: !currentStatus }, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setImages(prev =>

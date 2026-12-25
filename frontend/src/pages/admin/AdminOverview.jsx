@@ -19,6 +19,7 @@ import Card, {
 } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 // =====================================================
 // COMPONENT
@@ -155,7 +156,7 @@ export default function AdminOverview() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/rooms",
+        `${API_BASE_URL}/api/rooms`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -189,7 +190,7 @@ export default function AdminOverview() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/reservations",
+        `${API_BASE_URL}/api/reservations`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -218,7 +219,7 @@ export default function AdminOverview() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/billing",
+        `${API_BASE_URL}/api/billing`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -247,7 +248,7 @@ export default function AdminOverview() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/guest-services?type=feedback",
+        `${API_BASE_URL}/api/guest-services?type=feedback`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 

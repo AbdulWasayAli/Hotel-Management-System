@@ -6,6 +6,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function BookRoom() {
   const toast = useToast();
@@ -43,7 +44,7 @@ export default function BookRoom() {
         setLoading(true);
         setError(null);
 
-        const res = await axios.get("http://localhost:5000/api/rooms", {
+        const res = await axios.get(`${API_BASE_URL}/api/rooms`, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
 
@@ -101,7 +102,7 @@ export default function BookRoom() {
         status: "Confirmed",
       };
 
-      const res = await axios.post("http://localhost:5000/api/reservations", payload, {
+      const res = await axios.post(`${API_BASE_URL}/api/reservations`, payload, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 

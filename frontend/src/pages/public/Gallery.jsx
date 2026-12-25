@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import axios from "axios";
 import PageHero from "../../components/public/PageHero";
 import { img } from "../../data/images";
+import { API_BASE_URL } from "../../config/api.js";
 
 const CATEGORIES = ["All", "Room", "Lobby", "Pool", "Dining", "Exterior", "Other"];
 
@@ -13,7 +14,7 @@ export default function Gallery() {
   useEffect(() => {
     const fetchImages = async () => {
       try {
-        const res = await axios.get("http://localhost:5000/api/gallery");
+        const res = await axios.get(`${API_BASE_URL}/api/gallery`);
         const data = res.data;
         setImages(data.images || []);
       } catch (err) {

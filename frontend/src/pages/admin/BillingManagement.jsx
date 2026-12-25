@@ -16,6 +16,7 @@ import Card, {
 } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function BillingManagement() {
   const [billingList, setBillingList] = useState([]);
@@ -34,7 +35,7 @@ export default function BillingManagement() {
 
       const token = localStorage.getItem("token");
 
-      const response = await axios.get("http://localhost:5000/api/billing", {
+      const response = await axios.get(`${API_BASE_URL}/api/billing`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -94,7 +95,7 @@ export default function BillingManagement() {
       const token = localStorage.getItem("token");
 
       const response = await axios.put(
-        "http://localhost:5000/api/billing/" + billingId + "/payment",
+        `${API_BASE_URL}/api/billing/` + billingId + "/payment",
         { paymentStatus: "Paid" },
         {
           headers: { Authorization: `Bearer ${token}` },
@@ -141,7 +142,7 @@ export default function BillingManagement() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:5000/api/billing/" + billingId,
+        `${API_BASE_URL}/api/billing/` + billingId,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -181,7 +182,7 @@ export default function BillingManagement() {
       const token = localStorage.getItem("token");
 
       const response = await axios.get(
-        "http://localhost:5000/api/billing/" + billingId,
+        `${API_BASE_URL}/api/billing/` + billingId,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -487,7 +488,7 @@ export default function BillingManagement() {
       setSending(true);
       const token = localStorage.getItem("token");
       await axios.post(
-        "http://localhost:5000/api/billing/" + sendModal.billingId + "/send-invoice",
+        `${API_BASE_URL}/api/billing/` + sendModal.billingId + "/send-invoice",
         { email: sendModal.email },
         {
           headers: { Authorization: `Bearer ${token}` },

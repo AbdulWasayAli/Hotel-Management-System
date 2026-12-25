@@ -11,6 +11,7 @@ import Card, {
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   roomNumber: "",
@@ -57,7 +58,7 @@ export default function MaintenanceOverview() {
       setError("");
       const token = localStorage.getItem("token");
 
-      const res = await axios.get("http://localhost:5000/api/maintenance", {
+      const res = await axios.get(`${API_BASE_URL}/api/maintenance`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -74,7 +75,7 @@ export default function MaintenanceOverview() {
   const fetchRooms = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await axios.get("http://localhost:5000/api/rooms", {
+      const res = await axios.get(`${API_BASE_URL}/api/rooms`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setRooms(res.data.data || res.data.rooms || []);
@@ -88,7 +89,7 @@ export default function MaintenanceOverview() {
   const fetchStaff = async () => {
     try {
       const token = localStorage.getItem("token");
-      const res = await axios.get("http://localhost:5000/api/staff", {
+      const res = await axios.get(`${API_BASE_URL}/api/staff`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const users = res.data.staff || res.data.data || res.data.users || [];
@@ -148,7 +149,7 @@ export default function MaintenanceOverview() {
         estimatedCost: Number(formData.estimatedCost) || 0,
       };
 
-      await axios.post("http://localhost:5000/api/maintenance", payload, {
+      await axios.post(`${API_BASE_URL}/api/maintenance`, payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
 

@@ -8,6 +8,7 @@ import Card, { Th, Td, Tr, TableWrap } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function MaintenanceDashboard() {
   const toast = useToast();
@@ -22,7 +23,7 @@ export default function MaintenanceDashboard() {
     try {
       setLoading(true);
 
-      const res = await axios.get("http://localhost:5000/api/maintenance", {
+      const res = await axios.get(`${API_BASE_URL}/api/maintenance`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -61,7 +62,7 @@ export default function MaintenanceDashboard() {
   const handleStatusChange = async (id, status) => {
     try {
       const res = await axios.put(
-        "http://localhost:5000/api/maintenance/" + id + "/status",
+        `${API_BASE_URL}/api/maintenance/` + id + "/status",
         { status },
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
       );

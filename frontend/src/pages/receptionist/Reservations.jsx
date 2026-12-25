@@ -25,15 +25,16 @@ import Card, {
 
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
+import { API_BASE_URL } from "../../config/api.js";
 
 const API_URL =
-  "http://localhost:5000/api/reservations";
+  `${API_BASE_URL}/api/reservations`;
 
 const GUESTS_API =
-  "http://localhost:5000/api/guests";
+  `${API_BASE_URL}/api/guests`;
 
 const ROOMS_API =
-  "http://localhost:5000/api/rooms";
+  `${API_BASE_URL}/api/rooms`;
 
 const initialForm = {
   guest: "",

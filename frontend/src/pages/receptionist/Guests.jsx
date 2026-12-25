@@ -6,6 +6,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Card, { Th, Td, Tr, TableWrap, RowAction } from "../../components/dashboard/Card";
 import Button from "../../components/common/Button";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   user: "",
@@ -44,7 +45,7 @@ export default function Guests() {
         return;
       }
 
-      const res = await axios.get("http://localhost:5000/api/guests", {
+      const res = await axios.get(`${API_BASE_URL}/api/guests`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -82,7 +83,7 @@ export default function Guests() {
   // =====================================================
   const fetchAvailableUsers = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/guests/available-users", {
+      const res = await axios.get(`${API_BASE_URL}/api/guests/available-users`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
       const result = res.data;
@@ -172,11 +173,11 @@ export default function Guests() {
       const guestId = editingGuest?._id || editingGuest?.id;
 
       if (editingGuest) {
-        await axios.put("http://localhost:5000/api/guests/" + guestId, formData, {
+        await axios.put(`${API_BASE_URL}/api/guests/` + guestId, formData, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
       } else {
-        await axios.post("http://localhost:5000/api/guests", formData, {
+        await axios.post(`${API_BASE_URL}/api/guests`, formData, {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         });
       }

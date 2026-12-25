@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { HiBell } from "react-icons/hi";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
 const NotificationBell = () => {
   const [notifications, setNotifications] = useState([]);
@@ -16,7 +17,7 @@ const NotificationBell = () => {
 
   const fetchNotifications = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/notifications", { headers: getHeaders() });
+      const res = await axios.get(`${API_BASE_URL}/api/notifications`, { headers: getHeaders() });
       setNotifications(res.data.notifications || []);
     } catch (err) {
       console.error("Failed to fetch notifications:", err);
@@ -25,7 +26,7 @@ const NotificationBell = () => {
 
   const fetchUnreadCount = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/notifications/unread-count", { headers: getHeaders() });
+      const res = await axios.get(`${API_BASE_URL}/api/notifications/unread-count`, { headers: getHeaders() });
       setUnreadCount(res.data.count || 0);
     } catch (err) {
       console.error("Failed to fetch unread count:", err);
@@ -34,7 +35,7 @@ const NotificationBell = () => {
 
   const markAsRead = async (id) => {
     try {
-      await axios.put(`http://localhost:5000/api/notifications/${id}/read`, {}, { headers: getHeaders() });
+      await axios.put(`${API_BASE_URL}/api/notifications/${id}/read`, {}, { headers: getHeaders() });
       setNotifications(prev =>
         prev.map(n => (n._id === id ? { ...n, read: true } : n))
       );
@@ -46,7 +47,7 @@ const NotificationBell = () => {
 
   const markAllAsRead = async () => {
     try {
-      await axios.put("http://localhost:5000/api/notifications/read-all", {}, { headers: getHeaders() });
+      await axios.put(`${API_BASE_URL}/api/notifications/read-all`, {}, { headers: getHeaders() });
       setNotifications(prev => prev.map(n => ({ ...n, read: true })));
       setUnreadCount(0);
     } catch (err) {

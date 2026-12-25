@@ -23,6 +23,7 @@ import Card, {
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   guest: "",
@@ -211,7 +212,7 @@ export default function ReservationManagement() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/reservations",
+        `${API_BASE_URL}/api/reservations`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -244,7 +245,7 @@ export default function ReservationManagement() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/guests/available-users",
+        `${API_BASE_URL}/api/guests/available-users`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -274,7 +275,7 @@ export default function ReservationManagement() {
     try {
       const token = localStorage.getItem("token");
       const response = await axios.get(
-        "http://localhost:5000/api/rooms",
+        `${API_BASE_URL}/api/rooms`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -468,7 +469,7 @@ export default function ReservationManagement() {
 
         const token = localStorage.getItem("token");
         await axios.put(
-          `http://localhost:5000/api/reservations/${id}`,
+          `${API_BASE_URL}/api/reservations/${id}`,
           payload,
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -483,7 +484,7 @@ export default function ReservationManagement() {
       else {
         const token = localStorage.getItem("token");
         await axios.post(
-          "http://localhost:5000/api/reservations",
+          `${API_BASE_URL}/api/reservations`,
           payload,
           { headers: { Authorization: `Bearer ${token}` } }
         );
@@ -533,7 +534,7 @@ export default function ReservationManagement() {
 
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:5000/api/reservations/${id}/confirm`,
+        `${API_BASE_URL}/api/reservations/${id}/confirm`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -579,7 +580,7 @@ export default function ReservationManagement() {
 
       const token = localStorage.getItem("token");
       await axios.delete(
-        `http://localhost:5000/api/reservations/${id}`,
+        `${API_BASE_URL}/api/reservations/${id}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
@@ -621,7 +622,7 @@ export default function ReservationManagement() {
 
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:5000/api/reservations/${id}/checkin`,
+        `${API_BASE_URL}/api/reservations/${id}/checkin`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -667,7 +668,7 @@ export default function ReservationManagement() {
 
       const token = localStorage.getItem("token");
       await axios.put(
-        `http://localhost:5000/api/reservations/${id}/checkout`,
+        `${API_BASE_URL}/api/reservations/${id}/checkout`,
         {},
         { headers: { Authorization: `Bearer ${token}` } }
       );

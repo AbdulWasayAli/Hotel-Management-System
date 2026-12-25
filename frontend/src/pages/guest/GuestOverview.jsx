@@ -12,6 +12,7 @@ import StatCard from "../../components/dashboard/StatCard";
 import Card, { Th, Td, Tr, TableWrap } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function GuestOverview() {
   const [reservations, setReservations] = useState([]);
@@ -49,7 +50,7 @@ export default function GuestOverview() {
 
         // 1. Fetch Reservations independently
         try {
-          const resRes = await axios.get("http://localhost:5000/api/reservations", { headers });
+          const resRes = await axios.get(`${API_BASE_URL}/api/reservations`, { headers });
           const resData = resRes.data;
           const reservationList = resData.list || resData.reservations || resData.data || (Array.isArray(resData) ? resData : []);
           setReservations(reservationList);
@@ -64,7 +65,7 @@ export default function GuestOverview() {
 
         // 2. Fetch Billing independently with all fallback keys
         try {
-          const billRes = await axios.get("http://localhost:5000/api/billing", { headers });
+          const billRes = await axios.get(`${API_BASE_URL}/api/billing`, { headers });
           const billData = billRes.data;
           console.log("BILLING API RESPONSE:", billData);
           

@@ -6,6 +6,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Card, { Th, Td, Tr, TableWrap, RowAction } from "../../components/dashboard/Card";
 import Badge from "../../components/common/Badge";
 import axios from "axios";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function ServiceRequests() {
   const [requests, setRequests] = useState([]);
@@ -29,7 +30,7 @@ export default function ServiceRequests() {
         return;
       }
 
-      const res = await axios.get("http://localhost:5000/api/guest-services?type=service", {
+      const res = await axios.get(`${API_BASE_URL}/api/guest-services?type=service`, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
       });
 
@@ -78,7 +79,7 @@ export default function ServiceRequests() {
   // =====================================================
   const handleUpdateStatus = async (id, newStatus) => {
     try {
-      await axios.put("http://localhost:5000/api/guest-services/" + id + "/status", {
+      await axios.put(`${API_BASE_URL}/api/guest-services/` + id + "/status", {
         status: newStatus,
         serviceStatus: newStatus,
       }, {

@@ -18,6 +18,7 @@ import Card, {
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   room: "",
@@ -76,9 +77,9 @@ export default function Tasks() {
       const authHeaders = { headers: { Authorization: `Bearer ${token}` } };
 
       const [tasksRes, roomsRes, staffRes] = await Promise.all([
-        axios.get("http://localhost:5000/api/housekeeping", authHeaders).catch(() => null),
-        axios.get("http://localhost:5000/api/rooms", authHeaders).catch(() => null),
-        axios.get("http://localhost:5000/api/staff", authHeaders).catch(() => null),
+        axios.get(`${API_BASE_URL}/api/housekeeping`, authHeaders).catch(() => null),
+        axios.get(`${API_BASE_URL}/api/rooms`, authHeaders).catch(() => null),
+        axios.get(`${API_BASE_URL}/api/staff`, authHeaders).catch(() => null),
       ]);
 
       if (tasksRes && tasksRes.data) {
@@ -174,7 +175,7 @@ export default function Tasks() {
       };
 
       const authHeaders = { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } };
-      let res = await axios.post("http://localhost:5000/api/housekeeping", payload, authHeaders);
+      let res = await axios.post(`${API_BASE_URL}/api/housekeeping`, payload, authHeaders);
 
       const result = res.data;
       setTasks((previous) => [result.data, ...previous]);
@@ -198,7 +199,7 @@ export default function Tasks() {
     try {
       setUpdating(id);
       const res = await axios.put(
-        `http://localhost:5000/api/housekeeping/${id}`,
+        `${API_BASE_URL}/api/housekeeping/${id}`,
         { status },
         { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
       );

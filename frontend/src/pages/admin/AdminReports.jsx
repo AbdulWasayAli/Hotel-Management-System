@@ -5,6 +5,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Card from "../../components/dashboard/Card";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 export default function AdminReports() {
   const toast = useToast();
@@ -20,9 +21,9 @@ export default function AdminReports() {
         const authHeaders = { headers: { Authorization: `Bearer ${token}` } };
 
         const [roomsRes, resRes, billRes] = await Promise.all([
-          axios.get("http://localhost:5000/api/rooms", authHeaders),
-          axios.get("http://localhost:5000/api/reservations", authHeaders),
-          axios.get("http://localhost:5000/api/billing", authHeaders),
+          axios.get(`${API_BASE_URL}/api/rooms`, authHeaders),
+          axios.get(`${API_BASE_URL}/api/reservations`, authHeaders),
+          axios.get(`${API_BASE_URL}/api/billing`, authHeaders),
         ]);
         setRooms(roomsRes.data.rooms || roomsRes.data.data || []);
         setReservations(resRes.data.reservations || resRes.data.data || []);

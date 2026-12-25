@@ -20,6 +20,7 @@ import Card, {
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import PasswordInput from "../../components/common/PasswordInput";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   name: "",
@@ -145,7 +146,7 @@ export default function StaffManagement() {
         return;
       }
 
-      const response = await axios.get("http://localhost:5000/api/staff", {
+      const response = await axios.get(`${API_BASE_URL}/api/staff`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -293,7 +294,7 @@ export default function StaffManagement() {
         }
 
         const response = await axios.put(
-          "http://localhost:5000/api/staff/" + staffId,
+          `${API_BASE_URL}/api/staff/` + staffId,
           {
             name,
             email,
@@ -336,7 +337,7 @@ export default function StaffManagement() {
       // =================================================
 
       const response = await axios.post(
-        "http://localhost:5000/api/staff",
+        `${API_BASE_URL}/api/staff`,
         {
           name,
           email,
@@ -411,7 +412,7 @@ export default function StaffManagement() {
       const token = localStorage.getItem("token");
 
       const response = await axios.delete(
-        "http://localhost:5000/api/staff/" + staffId,
+        `${API_BASE_URL}/api/staff/` + staffId,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -489,7 +490,7 @@ export default function StaffManagement() {
       const token = localStorage.getItem("token");
 
       const response = await axios.put(
-        "http://localhost:5000/api/staff/" + staffId + "/activate",
+        `${API_BASE_URL}/api/staff/` + staffId + "/activate",
         {},
         {
           headers: { Authorization: `Bearer ${token}` },

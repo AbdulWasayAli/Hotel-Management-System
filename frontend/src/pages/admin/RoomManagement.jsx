@@ -18,6 +18,7 @@ import Card, {
 import Badge from "../../components/common/Badge";
 import Button from "../../components/common/Button";
 import { useToast } from "../../components/common/Toast";
+import { API_BASE_URL } from "../../config/api.js";
 
 const initialForm = {
   roomNumber: "",
@@ -80,7 +81,7 @@ export default function RoomManagement() {
         return;
       }
 
-      const response = await axios.get("http://localhost:5000/api/rooms", {
+      const response = await axios.get(`${API_BASE_URL}/api/rooms`, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -216,7 +217,7 @@ export default function RoomManagement() {
         const imageForm = new FormData();
         imageForm.append("image", imageFile);
 
-        const uploadRes = await axios.post("http://localhost:5000/api/upload", imageForm, {
+        const uploadRes = await axios.post(`${API_BASE_URL}/api/upload`, imageForm, {
           headers: { Authorization: `Bearer ${token}` },
         });
 
@@ -242,7 +243,7 @@ export default function RoomManagement() {
 
       if (editingRoom) {
         const response = await axios.put(
-          "http://localhost:5000/api/rooms/" + editingRoom._id,
+          `${API_BASE_URL}/api/rooms/` + editingRoom._id,
           roomPayload,
           {
             headers: { Authorization: `Bearer ${token}` },
@@ -271,7 +272,7 @@ export default function RoomManagement() {
       // CREATE
       // =========================
 
-      const response = await axios.post("http://localhost:5000/api/rooms", roomPayload, {
+      const response = await axios.post(`${API_BASE_URL}/api/rooms`, roomPayload, {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -333,7 +334,7 @@ export default function RoomManagement() {
       setDeleting(true);
 
       const response = await axios.delete(
-        "http://localhost:5000/api/rooms/" + id,
+        `${API_BASE_URL}/api/rooms/` + id,
         {
           headers: { Authorization: `Bearer ${token}` },
         }
