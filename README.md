@@ -4,6 +4,14 @@ A complete full-stack Hotel Management System built with **React 19**, **Vite**,
 
 This system manages hotel daily operations including room bookings, front desk check-ins/check-outs, staff management, room cleaning (housekeeping), maintenance requests, billing/invoicing with PDF & email receipts, and a self-service portal for guests.
 
+## 🌐 Live Demo
+
+- **Frontend (Web App):** [https://luxurystay-hotels.vercel.app](https://luxurystay-hotels.vercel.app)
+- **Backend API:** [https://hotel-management-backend-lemon.vercel.app](https://hotel-management-backend-lemon.vercel.app)
+- **Database:** MongoDB Atlas
+- **Media Storage:** Cloudinary
+- **Hosting:** Vercel (Frontend & Serverless Backend)
+
 ---
 
 ## 🛠️ Tech Stack
@@ -53,7 +61,7 @@ Hotel-Management-System/
 │   │   ├── guestController.js          # Guest profile records
 │   │   ├── guestServiceController.js   # Room service, laundry & wake-up requests
 │   │   ├── housekeepingController.js   # Room cleaning tasks management
-│   │   ├── maintenancecontroller.js    # Facility repair requests and status
+│   │   ├── maintenanceController.js    # Facility repair requests and status
 │   │   ├── notificationController.js   # In-app notifications
 │   │   ├── reportController.js         # Revenue, bookings, and occupancy analytics
 │   │   ├── reservationController.js    # Booking creation, check-in & check-out
@@ -73,7 +81,7 @@ Hotel-Management-System/
 │   │   ├── Guest.js                    # Extended guest profile details
 │   │   ├── GuestService.js             # Extra services requested by guests
 │   │   ├── Housekeeping.js             # Room cleaning assignments and status
-│   │   ├── maintenance.js              # Maintenance issues and repair costs
+│   │   ├── Maintenance.js              # Maintenance issues and repair costs
 │   │   ├── Notification.js             # User notifications
 │   │   ├── Reservation.js              # Booking details and dates
 │   │   ├── Room.js                     # Room specs, prices, and status
@@ -226,6 +234,10 @@ The application features 6 user roles with protected routes and role-based permi
    JWT_SECRET=your_jwt_secret_key
    EMAIL_USER=your_email@gmail.com
    EMAIL_PASS=your_gmail_app_password
+   CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
+   CLOUDINARY_API_KEY=your_cloudinary_api_key
+   CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+   CLIENT_URL=http://localhost:5173
    ```
 
 4. Start the backend server:
@@ -248,7 +260,12 @@ The application features 6 user roles with protected routes and role-based permi
    npm install
    ```
 
-3. Start the Vite development server:
+3. *(Optional)* Create a `.env` file in the `frontend/` directory:
+   ```env
+   VITE_API_URL=http://localhost:5000
+   ```
+
+4. Start the Vite development server:
    ```bash
    npm run dev
    ```
