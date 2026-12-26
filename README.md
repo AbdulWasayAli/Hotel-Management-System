@@ -43,10 +43,11 @@ Hotel-Management-System/
 ├── .gitignore                          # Git ignore rules for node_modules and .env
 │
 ├── backend/                            # Backend REST API Server
-│   ├── .env                            # Environment variables (port, db uri, jwt, email)
+│   ├── .env                            # Environment variables (port, db uri, jwt, email, cloudinary)
 │   ├── .env.example                    # Example environment template
 │   ├── package.json                    # Backend dependencies and scripts
 │   ├── server.js                       # Server entry point & route mounting
+│   ├── vercel.json                     # Vercel serverless deployment config
 │   │
 │   ├── config/                         # App configurations
 │   │   ├── cloudinary.js               # Cloudinary setup for image storage
@@ -110,17 +111,23 @@ Hotel-Management-System/
 │       └── emailService.js             # Nodemailer invoice email sender
 │
 └── frontend/                           # React + Vite Frontend Application
+    ├── .env.example                    # Frontend environment variable template (VITE_API_URL)
     ├── package.json                    # Frontend dependencies and scripts
+    ├── vercel.json                     # Vercel SPA rewrite config
     ├── vite.config.js                  # Vite configuration
-    ├── index.html                      # HTML template
+    ├── index.html                      # HTML template with Open Graph social preview tags
     │
-    ├── public/                         # Static assets (icons, video hero)
+    ├── public/                         # Static assets (icons, video hero, og-preview.jpg)
     │
     └── src/
         ├── main.jsx                    # React app entry point
         ├── App.jsx                     # Route definitions and layout mapping
         ├── index.css                   # Tailwind CSS styling
         ├── App.css                     # Custom component styles and animations
+        ├── config/
+        │   └── api.js                  # Centralized API_BASE_URL configuration
+        ├── data/
+        │   └── images.js               # Fallback room/gallery image constants
         │
         ├── components/                 # Reusable UI components
         │   ├── common/                 # Buttons, Badges, Toasts, Preloader, ProtectedRoute
@@ -137,8 +144,8 @@ Hotel-Management-System/
         │   └── GuestLayout.jsx         # Logged-in guest portal layout
         │
         └── pages/                      # Application views
-            ├── public/                 # Home, About, Rooms, RoomDetail, Gallery, Feedback, Contact, Login, Signup
-            ├── admin/                  # Overview, Staff, Rooms, Reservations, Guests, Billing, Housekeeping, Maintenance, Settings, Reports, Gallery
+            ├── public/                 # Home, About, Rooms, RoomDetail, Gallery, Feedback, Contact, Login, Signup, NotFound
+            ├── admin/                  # Overview, Staff, Rooms, Reservations, Guests, Billing, Housekeeping, Maintenance, Settings, Reports, Gallery, ServicesFeedback
             ├── receptionist/           # Overview, Reservations, Guests, Billing, RoomsView, ServiceRequests
             ├── housekeeping/           # HousekeepingDashboard, Tasks, RoomsView
             ├── maintenance/            # MaintenanceDashboard, Requests
