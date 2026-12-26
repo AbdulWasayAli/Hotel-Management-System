@@ -42,8 +42,23 @@ app.use(
 );
 app.use(express.json());
 
-// Database
-connectDB();
+// Database Middleware (ensures DB is connected on Vercel serverless cold starts)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    console.error("Database connection error:", err);
+    res.status(500).json({ message: "Database connection failed" });
+  }
+});
+
+// Health / Root Route
+app.get("/", (req, res) => {
+  res.json({
+    message: "Hotel Management System API is running",
+  });
+});
 
 // Routes
 app.use("/api/auth", authRoutes);
@@ -69,7 +84,11 @@ app.get("/api/test", (req, res) => {
   });
 });
 
-// Start Server
-app.listen(PORT, () => {
-  console.log(`Server is Running on port ${PORT}`);
-});
+// Start Server (local / non-serverless environments)
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Server is Running on port ${PORT}`);
+  });
+}
+
+export default app;
